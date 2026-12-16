@@ -1,0 +1,70 @@
+{
+  "entities": {
+    "RsvpSubmission": {
+      "title": "RsvpSubmission",
+      "description": "Wedding RSVP submission from guests",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 100,
+          "minLength": 2
+        },
+        "contact": {
+          "type": "string",
+          "maxLength": 100,
+          "minLength": 3
+        },
+        "attending": {
+          "type": "string",
+          "enum": ["yes", "no"]
+        },
+        "events": {
+          "type": "array"
+        },
+        "guests": {
+          "type": "number"
+        },
+        "submittedAt": {
+          "type": "string"
+        }
+      },
+      "required": ["name", "contact", "attending", "submittedAt"]
+    },
+    "GuestWish": {
+      "title": "GuestWish",
+      "description": "Guest wishes and blessings for Abhijit and Pragati",
+      "type": "object",
+      "properties": {
+        "author": {
+          "type": "string",
+          "maxLength": 100,
+          "minLength": 2
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 500,
+          "minLength": 2
+        },
+        "accent": {
+          "type": "string",
+          "enum": ["primary", "secondary"]
+        },
+        "createdAt": {
+          "type": "string"
+        }
+      },
+      "required": ["author", "message", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/rsvps/{rsvpId}": {
+      "schema": "$ref:entities/RsvpSubmission",
+      "description": "Guest RSVPs for the wedding"
+    },
+    "/wishes/{wishId}": {
+      "schema": "$ref:entities/GuestWish",
+      "description": "Guest wishes and blessings"
+    }
+  }
+}

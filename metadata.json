@@ -1,0 +1,6 @@
+{
+  "name": "Shubho Porinoy — Abhijit & Pragati",
+  "description": "Bengali wedding invitation, ceremony schedule, story gallery, and RSVP for Abhijit & Pragati (1–2 March 2027).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
