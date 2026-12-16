@@ -6,12 +6,11 @@ service cloud.firestore {
     }
 
     match /rsvps/{rsvpId} {
-      allow read: if true;
-      allow create: if request.resource.data.name is string 
-                    && request.resource.data.name.size() > 0 
+      allow read: if false;
+      allow create: if request.resource.data.name is string
+                    && request.resource.data.name.size() > 0
                     && request.resource.data.name.size() <= 100
                     && request.resource.data.contact is string
-                    && request.resource.data.contact.size() > 0
                     && request.resource.data.contact.size() <= 100
                     && request.resource.data.attending in ['yes', 'no'];
     }
@@ -24,6 +23,21 @@ service cloud.firestore {
                     && request.resource.data.message is string
                     && request.resource.data.message.size() > 0
                     && request.resource.data.message.size() <= 500;
+    }
+
+    match /weddingInfo/{docId} {
+      allow read: if true;
+      allow create, update: if docId in ['metadata', 'assetsAndFonts']
+                            && request.resource.data.keys().size() <= 20;
+    }
+
+    match /storyItems/{storyId} {
+      allow read: if true;
+      allow create, update: if storyId in ['0', '1', '2', '3', '4', '5']
+                            && request.resource.data.image is string
+                            && request.resource.data.image.size() <= 300
+                            && request.resource.data.titleBn is string
+                            && request.resource.data.titleEn is string;
     }
   }
 }

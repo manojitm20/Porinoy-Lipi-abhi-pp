@@ -7,6 +7,28 @@ import {
   toBnDigits,
 } from '../data/weddingData';
 import { SafeImage } from './SafeImage';
+import { WeddingMedallion } from './WeddingMedallion';
+import { HeroCalligraphy } from './HeroCalligraphy';
+import {
+  BoubhatCoupleSvg,
+  ButterflySvg,
+  DiyaSvg,
+  GatraHaridraSvg,
+  GroomPortraitArt,
+  KuloSvg,
+  MandapPillarSvg,
+  MangalKalashSvg,
+  OrnatePlaqueBgSvg,
+  PalkiSvg,
+  PankhaSvg,
+  SehnaiSvg,
+  ShankhaSvg,
+  ShubhoBibahoSvg,
+  SindoorKoutoSvg,
+  SwastikWatermarkSvg,
+  TempleBellSvg,
+  ToporSvg,
+} from './WeddingMotifs';
 
 interface InvitationViewProps {
   lang: LangMode;
@@ -187,16 +209,7 @@ export const InvitationView: React.FC<InvitationViewProps> = ({
                 aria-hidden="true"
               />
               <div className="relative z-10 w-72 sm:w-80 h-72 sm:h-80 rounded-full overflow-hidden shadow-2xl bg-paper">
-                <SafeImage
-                  src={IMAGES.medallionBn}
-                  alt="অভিজিৎ ও প্রগতি — Circular Bengali wedding medallion with Topor, Gathchora knot, and Sindoor Kouto"
-                  className="lang-bn w-full h-full object-cover object-center"
-                />
-                <SafeImage
-                  src={IMAGES.medallionEn}
-                  alt="Abhijit & Pragati — Circular English calligraphy wedding medallion with Topor, Gathchora knot, and Sindoor Kouto"
-                  className="lang-en w-full h-full object-cover object-center"
-                />
+                <WeddingMedallion size="cover" />
               </div>
             </div>
 
@@ -227,11 +240,7 @@ export const InvitationView: React.FC<InvitationViewProps> = ({
           className="fixed inset-0 flex items-center justify-center pointer-events-none select-none z-[1]"
           aria-hidden="true"
         >
-          <SafeImage
-            src={IMAGES.swastik}
-            alt=""
-            className="w-[300px] sm:w-[440px] md:w-[540px] h-auto opacity-[0.04]"
-          />
+          <SwastikWatermarkSvg className="w-[300px] sm:w-[440px] md:w-[540px] h-auto opacity-[0.04]" />
         </div>
 
         {/* Reusable Traditional Bengali Alpona SVG Symbol */}
@@ -301,12 +310,13 @@ export const InvitationView: React.FC<InvitationViewProps> = ({
             ref={heroBgRef}
             id="heroBgImg"
             src={IMAGES.mandapBg}
-            referrerPolicy="no-referrer"
             alt="Traditional Bengali wedding mandap inside an ornate Zamindari thakurdalan courtyard with brass lamps, marigold garlands, and warm ambient lighting"
-            className="absolute inset-0 w-full h-full object-cover object-center opacity-100"
+            className={`absolute inset-0 w-full h-full object-cover object-center opacity-100 transition-transform duration-[1400ms] ease-out ${
+              curtainOpen ? 'scale-105' : 'scale-100'
+            }`}
             style={{
               filter: 'brightness(1.45) contrast(0.95) saturate(1.05)',
-              willChange: 'filter',
+              willChange: 'filter, transform',
             }}
           />
           <div
@@ -327,49 +337,37 @@ export const InvitationView: React.FC<InvitationViewProps> = ({
             className="hero-curtain-side hero-curtain-left absolute inset-y-0 left-0 z-10 flex items-stretch pointer-events-none"
             aria-hidden="true"
           >
-            <img
-              src={IMAGES.pillarLeft}
-              referrerPolicy="no-referrer"
-              alt=""
-              className="h-full w-auto max-w-[30vw] sm:max-w-[22vw] object-contain object-left drop-shadow-2xl"
+            <MandapPillarSvg
+              side="left"
+              className="h-full w-auto max-w-[30vw] sm:max-w-[22vw] drop-shadow-2xl"
             />
           </div>
           <div
             className="hero-curtain-side hero-curtain-right absolute inset-y-0 right-0 z-10 flex items-stretch justify-end pointer-events-none"
             aria-hidden="true"
           >
-            <img
-              src={IMAGES.pillarRight}
-              referrerPolicy="no-referrer"
-              alt=""
-              className="h-full w-auto max-w-[30vw] sm:max-w-[22vw] object-contain object-right drop-shadow-2xl"
+            <MandapPillarSvg
+              side="right"
+              className="h-full w-auto max-w-[30vw] sm:max-w-[22vw] drop-shadow-2xl"
             />
           </div>
 
           {/* Swinging Chandelier */}
           <div className="relative z-10 flex flex-col items-center">
-            <img
+            <SafeImage
               src={IMAGES.chandelier}
-              referrerPolicy="no-referrer"
               alt=""
-              aria-hidden="true"
               className="w-32 sm:w-44 h-auto anim-swing drop-shadow-[0_12px_22px_rgba(39,8,52,0.45)] pointer-events-none select-none"
             />
           </div>
 
           {/* Butterflies */}
-          <img
-            src={IMAGES.butterfly1}
-            referrerPolicy="no-referrer"
-            alt=""
-            aria-hidden="true"
+          <ButterflySvg
+            variant={1}
             className="w-11 sm:w-14 h-auto absolute top-32 left-10 sm:left-32 z-10 anim-butterfly opacity-90 drop-shadow-md pointer-events-none select-none"
           />
-          <img
-            src={IMAGES.butterfly2}
-            referrerPolicy="no-referrer"
-            alt=""
-            aria-hidden="true"
+          <ButterflySvg
+            variant={2}
             className="w-10 sm:w-12 h-auto absolute bottom-36 right-10 sm:right-36 z-10 anim-butterfly opacity-90 drop-shadow-md pointer-events-none select-none"
             style={{ animationDelay: '2s' }}
           />
@@ -392,21 +390,12 @@ export const InvitationView: React.FC<InvitationViewProps> = ({
               </span>
             </span>
 
-            {/* Names Calligraphy with Scroll Fading and Zoom-In Animation */}
+            {/* Names Calligraphy with Zoom-In Animation */}
             <div
               ref={heroCalligraphyRef}
               className="hero-seq-2 hero-calligraphy-zoom relative z-10 w-full max-w-3xl will-change-transform"
             >
-              <SafeImage
-                src={IMAGES.heroCalligraphyBn}
-                alt="শুভ পরিণয় · অভিজিৎ ও প্রগতি — Vibrant red Bengali calligraphic title with luminous metallic gold outline, Topor, Sindoor Kouto, Gathchora knot, and butterflies"
-                className="lang-bn w-full h-auto object-contain calligraphy-red-shadow"
-              />
-              <SafeImage
-                src={IMAGES.heroCalligraphyEn}
-                alt="Shubho Porinoy · Abhijit & Pragati — Vibrant red English calligraphic title with luminous metallic gold outline, Topor, Sindoor Kouto, Gathchora knot, and butterflies"
-                className="lang-en w-full h-auto object-contain calligraphy-red-shadow"
-              />
+              <HeroCalligraphy />
             </div>
 
             <div className="hero-seq-3 relative z-10 mt-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-emerald-deep/90 border-2 border-turmeric shadow-lg">
@@ -489,30 +478,14 @@ export const InvitationView: React.FC<InvitationViewProps> = ({
             <div className="grid grid-cols-1 md:grid-cols-11 gap-gutter-xl items-center">
               {/* Groom Column */}
               <div className="md:col-span-5 flex flex-col items-center text-center">
-                <img
-                  src={IMAGES.topor}
-                  referrerPolicy="no-referrer"
-                  alt=""
-                  aria-hidden="true"
-                  className="w-16 sm:w-20 h-auto -mb-3 z-10 anim-bob drop-shadow-md pointer-events-none select-none"
-                />
+                <ToporSvg className="w-16 sm:w-20 h-auto -mb-3 z-10 anim-bob drop-shadow-md pointer-events-none select-none" />
                 <div className="w-52 h-64 rounded-full p-gutter-xs bg-gradient-to-b from-gold-lt via-turmeric to-turmeric-deep shadow-xl">
                   <div className="w-full h-full rounded-full overflow-hidden border-2 border-paper bg-paper">
-                    <SafeImage
-                      src={IMAGES.groom}
-                      alt="পাত্র অভিজিৎ মাইতি — Groom Abhijit Maity"
-                      className="w-full h-full object-cover object-top"
-                    />
+                    <GroomPortraitArt className="w-full h-full object-cover object-top" />
                   </div>
                 </div>
                 <article className="mt-gutter-lg relative w-full max-w-md px-12 sm:px-14 py-10 sm:py-12 text-light-on-secondary drop-shadow-xl flex flex-col items-center justify-center">
-                  <img
-                    src={IMAGES.ornateLabel}
-                    referrerPolicy="no-referrer"
-                    alt=""
-                    aria-hidden="true"
-                    className="absolute inset-0 w-full h-full object-fill pointer-events-none select-none"
-                  />
+                  <OrnatePlaqueBgSvg className="absolute inset-0 w-full h-full pointer-events-none select-none" />
                   <div className="relative z-10 w-full">
                     <h3 className="font-headline text-headline-md text-gold-lt mb-gutter-xs">
                       <span className="lang-bn block">পাত্র - অভিজিৎ মাইতি</span>
@@ -539,13 +512,7 @@ export const InvitationView: React.FC<InvitationViewProps> = ({
 
               {/* Center Divider: Mangal Kalash + Pulsing Badge */}
               <div className="md:col-span-1 flex flex-col items-center justify-center gap-gutter-md py-gutter-md">
-                <img
-                  src={IMAGES.mangalKalash}
-                  referrerPolicy="no-referrer"
-                  alt=""
-                  aria-hidden="true"
-                  className="w-14 sm:w-16 h-auto anim-bob drop-shadow-md pointer-events-none select-none"
-                />
+                <MangalKalashSvg className="w-14 sm:w-16 h-auto anim-bob drop-shadow-md pointer-events-none select-none" />
                 <div className="w-14 h-14 rounded-full bg-maroon text-gold-lt border-2 border-turmeric shadow-lg flex items-center justify-center anim-pulse-badge">
                   <span className="lang-bn font-headline text-headline-md font-bold">ও</span>
                   <span className="lang-en font-title italic text-title-lg font-bold">&amp;</span>
@@ -554,11 +521,7 @@ export const InvitationView: React.FC<InvitationViewProps> = ({
 
               {/* Bride Column */}
               <div className="md:col-span-5 flex flex-col items-center text-center">
-                <img
-                  src={IMAGES.sindoorKouto}
-                  referrerPolicy="no-referrer"
-                  alt=""
-                  aria-hidden="true"
+                <SindoorKoutoSvg
                   className="w-10 sm:w-12 h-auto -mb-3 z-10 anim-bob drop-shadow-md pointer-events-none select-none"
                   style={{ animationDelay: '0.7s' }}
                 />
@@ -572,13 +535,7 @@ export const InvitationView: React.FC<InvitationViewProps> = ({
                   </div>
                 </div>
                 <article className="mt-gutter-lg relative w-full max-w-md px-12 sm:px-14 py-10 sm:py-12 text-light-on-secondary drop-shadow-xl flex flex-col items-center justify-center">
-                  <img
-                    src={IMAGES.ornateLabel}
-                    referrerPolicy="no-referrer"
-                    alt=""
-                    aria-hidden="true"
-                    className="absolute inset-0 w-full h-full object-fill pointer-events-none select-none"
-                  />
+                  <OrnatePlaqueBgSvg className="absolute inset-0 w-full h-full pointer-events-none select-none" />
                   <div className="relative z-10 w-full">
                     <h3 className="font-headline text-headline-md text-gold-lt mb-gutter-xs">
                       <span className="lang-bn block">পাত্রী - প্রগতি পাল</span>
@@ -608,13 +565,7 @@ export const InvitationView: React.FC<InvitationViewProps> = ({
             <div className="mt-gutter-xl pt-gutter-lg w-screen relative left-1/2 -translate-x-1/2 overflow-hidden">
               <div className="w-full overflow-hidden -mb-1">
                 <div className="anim-palki inline-block">
-                  <img
-                    src={IMAGES.palki}
-                    referrerPolicy="no-referrer"
-                    alt=""
-                    aria-hidden="true"
-                    className="w-36 sm:w-44 md:w-48 h-auto anim-palki-step drop-shadow-md pointer-events-none select-none"
-                  />
+                  <PalkiSvg className="w-36 sm:w-44 md:w-48 h-auto anim-palki-step drop-shadow-md pointer-events-none select-none" />
                 </div>
               </div>
               <div className="w-full border-b-2 border-dashed border-turmeric-deep" />
@@ -648,13 +599,7 @@ export const InvitationView: React.FC<InvitationViewProps> = ({
           >
             <use href="#alponaMotif" />
           </svg>
-          <img
-            src={IMAGES.pankha}
-            referrerPolicy="no-referrer"
-            alt=""
-            aria-hidden="true"
-            className="hidden sm:block w-24 md:w-28 h-auto absolute right-6 md:right-14 top-16 opacity-90 anim-fan drop-shadow-md pointer-events-none select-none"
-          />
+          <PankhaSvg className="hidden sm:block w-24 md:w-28 h-auto absolute right-6 md:right-14 top-16 opacity-90 anim-fan drop-shadow-md pointer-events-none select-none" />
 
           <div className="relative z-10 max-w-3xl mx-auto">
             <header className="text-center mb-gutter-xl">
@@ -884,13 +829,7 @@ export const InvitationView: React.FC<InvitationViewProps> = ({
 
           <div className="relative z-10 max-w-4xl mx-auto">
             <div className="flex items-center justify-between max-w-xl mx-auto mb-gutter-xl">
-              <img
-                src={IMAGES.templeBell}
-                referrerPolicy="no-referrer"
-                alt=""
-                aria-hidden="true"
-                className="w-10 sm:w-12 h-auto anim-swing drop-shadow-md pointer-events-none select-none"
-              />
+              <TempleBellSvg className="w-10 sm:w-12 h-auto anim-swing drop-shadow-md pointer-events-none select-none" />
               <header className="text-center">
                 <p className="mb-gutter-xs">
                   <span className="lang-bn font-headline text-headline-md text-light-primary">
@@ -907,24 +846,14 @@ export const InvitationView: React.FC<InvitationViewProps> = ({
                   </span>
                 </h2>
               </header>
-              <img
-                src={IMAGES.templeBell}
-                referrerPolicy="no-referrer"
-                alt=""
-                aria-hidden="true"
+              <TempleBellSvg
                 className="w-10 sm:w-12 h-auto anim-swing drop-shadow-md pointer-events-none select-none"
                 style={{ animationDelay: '1s' }}
               />
             </div>
 
             <div className="flex items-center justify-center gap-gutter-md md:gap-gutter-xl mb-gutter-xl">
-              <img
-                src={IMAGES.diya}
-                referrerPolicy="no-referrer"
-                alt=""
-                aria-hidden="true"
-                className="hidden sm:block w-16 md:w-20 h-auto anim-bob drop-shadow-md pointer-events-none select-none"
-              />
+              <DiyaSvg className="hidden sm:block w-16 md:w-20 h-auto anim-bob drop-shadow-md pointer-events-none select-none" />
               <div
                 id="dateSlider"
                 className={`date-slider-3d relative w-full max-w-md h-48 select-none ${
@@ -973,12 +902,7 @@ export const InvitationView: React.FC<InvitationViewProps> = ({
                 style={{ animationDelay: '0.6s' }}
                 aria-hidden="true"
               >
-                <img
-                  src={IMAGES.diya}
-                  referrerPolicy="no-referrer"
-                  alt=""
-                  className="w-16 md:w-20 h-auto -scale-x-100 drop-shadow-md"
-                />
+                <DiyaSvg className="w-16 md:w-20 h-auto -scale-x-100 drop-shadow-md" />
               </div>
             </div>
 
@@ -1035,26 +959,12 @@ export const InvitationView: React.FC<InvitationViewProps> = ({
             </div>
 
             <div className="mt-gutter-xl flex items-center justify-center gap-gutter-xl">
-              <img
-                src={IMAGES.shankha}
-                referrerPolicy="no-referrer"
-                alt=""
-                aria-hidden="true"
-                className="w-16 sm:w-20 h-auto anim-bob drop-shadow-md pointer-events-none select-none"
-              />
-              <img
-                src={IMAGES.mangalKalash}
-                referrerPolicy="no-referrer"
-                alt=""
-                aria-hidden="true"
+              <ShankhaSvg className="w-16 sm:w-20 h-auto anim-bob drop-shadow-md pointer-events-none select-none" />
+              <MangalKalashSvg
                 className="w-16 sm:w-20 h-auto anim-bob drop-shadow-md pointer-events-none select-none"
                 style={{ animationDelay: '0.7s' }}
               />
-              <img
-                src={IMAGES.sehnai}
-                referrerPolicy="no-referrer"
-                alt=""
-                aria-hidden="true"
+              <SehnaiSvg
                 className="w-20 sm:w-24 h-auto anim-bob drop-shadow-md pointer-events-none select-none"
                 style={{ animationDelay: '1.4s' }}
               />
@@ -1120,11 +1030,7 @@ export const InvitationView: React.FC<InvitationViewProps> = ({
               >
                 <div className="w-full md:w-5/12 md:text-right">
                   <article className="bg-turmeric haldi-gold-metallic border-2 border-turmeric-deep rounded-lg p-gutter-lg shadow-lg flex items-center justify-between gap-gutter-md">
-                    <SafeImage
-                      src={IMAGES.gatraHaridra}
-                      alt="গাত্রহরিদ্রা — Gaye Holud ritual illustration"
-                      className="w-20 sm:w-24 h-auto shrink-0 object-contain drop-shadow-md"
-                    />
+                    <GatraHaridraSvg className="w-20 sm:w-24 h-auto shrink-0 drop-shadow-md" />
                     <div className="flex-1 text-right">
                       <span className="font-body text-label-sm text-sindoor-deep font-bold block mb-gutter-xs">
                         <span className="lang-bn">১ মার্চ · সকাল ১০টায়</span>
@@ -1166,11 +1072,7 @@ export const InvitationView: React.FC<InvitationViewProps> = ({
                         The Wedding
                       </p>
                     </div>
-                    <SafeImage
-                      src={IMAGES.shubhoBibaho}
-                      alt="শুভ বিবাহ ও শুভদৃষ্টি — Sindoor Daan illustration"
-                      className="w-20 sm:w-24 h-auto shrink-0 object-contain drop-shadow-md"
-                    />
+                    <ShubhoBibahoSvg className="w-20 sm:w-24 h-auto shrink-0 drop-shadow-md" />
                   </article>
                 </div>
               </div>
@@ -1184,11 +1086,7 @@ export const InvitationView: React.FC<InvitationViewProps> = ({
               >
                 <div className="w-full md:w-5/12 md:text-right">
                   <article className="bg-paper text-light-on-surface border-2 border-turmeric-deep rounded-lg p-gutter-lg shadow-lg flex items-center justify-between gap-gutter-md">
-                    <SafeImage
-                      src={IMAGES.boubhatCouple}
-                      alt="বৌভাত — Boubhat reception couple illustration"
-                      className="w-20 sm:w-24 h-auto shrink-0 object-contain drop-shadow-md"
-                    />
+                    <BoubhatCoupleSvg className="w-20 sm:w-24 h-auto shrink-0 drop-shadow-md" />
                     <div className="flex-1 text-right">
                       <span className="font-body text-label-sm text-light-secondary font-bold block mb-gutter-xs">
                         <span className="lang-bn">২ মার্চ · দুপুর ১২টা</span>
@@ -1306,13 +1204,7 @@ export const InvitationView: React.FC<InvitationViewProps> = ({
             <div className="mt-gutter-xl w-screen relative left-1/2 -translate-x-1/2 overflow-hidden">
               <div className="w-full overflow-hidden -mb-1">
                 <div className="anim-palki inline-block">
-                  <img
-                    src={IMAGES.palki}
-                    referrerPolicy="no-referrer"
-                    alt=""
-                    aria-hidden="true"
-                    className="w-36 sm:w-44 md:w-48 h-auto anim-palki-step drop-shadow-md pointer-events-none select-none"
-                  />
+                  <PalkiSvg className="w-36 sm:w-44 md:w-48 h-auto anim-palki-step drop-shadow-md pointer-events-none select-none" />
                 </div>
               </div>
               <div className="w-full border-b-2 border-dashed border-turmeric-deep" />
@@ -1452,25 +1344,10 @@ export const InvitationView: React.FC<InvitationViewProps> = ({
 
           <div className="relative z-10 max-w-2xl mx-auto flex flex-col items-center gap-gutter-lg">
             <div className="w-56 sm:w-64 h-56 sm:h-64 rounded-full overflow-hidden border-4 border-turmeric shadow-2xl bg-paper">
-              <SafeImage
-                src={IMAGES.medallionBn}
-                alt="অভিজিৎ ও প্রগতি — Circular Bengali wedding medallion with Topor, Gathchora knot, and Sindoor Kouto"
-                className="lang-bn w-full h-full object-cover object-center"
-              />
-              <SafeImage
-                src={IMAGES.medallionEn}
-                alt="Abhijit & Pragati — Circular English calligraphy wedding medallion with Topor, Gathchora knot, and Sindoor Kouto"
-                className="lang-en w-full h-full object-cover object-center"
-              />
+              <WeddingMedallion size="footer" />
             </div>
 
-            <img
-              src={IMAGES.kulo}
-              referrerPolicy="no-referrer"
-              alt=""
-              aria-hidden="true"
-              className="w-24 sm:w-28 h-auto anim-kulo drop-shadow-lg pointer-events-none select-none"
-            />
+            <KuloSvg className="w-24 sm:w-28 h-auto anim-kulo drop-shadow-lg pointer-events-none select-none" />
 
             <blockquote className="font-body text-body-lg sm:text-headline-md text-paper text-balance leading-relaxed">
               <span className="lang-bn block">

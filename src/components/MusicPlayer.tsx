@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { IMAGES, WEDDING_SONG_URL } from '../data/weddingData';
-import { SafeImage } from './SafeImage';
+import { WEDDING_SONG_URL } from '../data/weddingData';
+import { GramophoneSvg } from './WeddingMotifs';
 
 interface MusicPlayerProps {
   autoPlayTrigger?: boolean;
@@ -94,11 +94,8 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({ autoPlayTrigger }) => 
           aria-pressed={playing}
           className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-emerald-deep text-gold-lt border-2 border-turmeric shadow-xl hover:bg-light-primary transition-all duration-200 cursor-pointer active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-turmeric"
         >
-          <SafeImage
-            src={IMAGES.gramophone}
-            alt=""
-            aria-hidden="true"
-            className={`w-9 h-9 object-contain drop-shadow-sm ${
+          <GramophoneSvg
+            className={`w-9 h-9 drop-shadow-sm ${
               playing ? 'anim-bob' : 'opacity-85'
             }`}
           />

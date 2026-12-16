@@ -80,7 +80,9 @@ export const RsvpWishesView: React.FC<RsvpWishesViewProps> = ({ lang }) => {
             });
           });
           if (firestoreWishes.length > 0) {
-            setWishes([...firestoreWishes, ...INITIAL_WISHES]);
+            const seen = new Set(firestoreWishes.map((w) => w.id));
+            const remainingInitial = INITIAL_WISHES.filter((w) => !seen.has(w.id));
+            setWishes([...firestoreWishes, ...remainingInitial]);
           }
         },
         (error) => {

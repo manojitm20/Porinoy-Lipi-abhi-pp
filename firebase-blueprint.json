@@ -13,7 +13,7 @@
         "contact": {
           "type": "string",
           "maxLength": 100,
-          "minLength": 3
+          "minLength": 0
         },
         "attending": {
           "type": "string",
@@ -29,7 +29,7 @@
           "type": "string"
         }
       },
-      "required": ["name", "contact", "attending", "submittedAt"]
+      "required": ["name", "attending", "submittedAt"]
     },
     "GuestWish": {
       "title": "GuestWish",
@@ -55,6 +55,46 @@
         }
       },
       "required": ["author", "message", "createdAt"]
+    },
+    "WeddingInfo": {
+      "title": "WeddingInfo",
+      "description": "Wedding metadata, calligraphy, fonts, and public asset registry",
+      "type": "object",
+      "properties": {
+        "assetVersion": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string"
+        }
+      }
+    },
+    "StoryItem": {
+      "title": "StoryItem",
+      "description": "Our Story gallery milestone item",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "number"
+        },
+        "chapter": {
+          "type": "string",
+          "enum": ["early", "celebration"]
+        },
+        "image": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "titleBn": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "titleEn": {
+          "type": "string",
+          "maxLength": 120
+        }
+      },
+      "required": ["id", "chapter", "image", "titleBn", "titleEn"]
     }
   },
   "firestore": {
@@ -65,6 +105,14 @@
     "/wishes/{wishId}": {
       "schema": "$ref:entities/GuestWish",
       "description": "Guest wishes and blessings"
+    },
+    "/weddingInfo/{docId}": {
+      "schema": "$ref:entities/WeddingInfo",
+      "description": "Wedding metadata, calligraphy, images, and font configurations"
+    },
+    "/storyItems/{storyId}": {
+      "schema": "$ref:entities/StoryItem",
+      "description": "Our Story gallery photo milestones"
     }
   }
 }
