@@ -40,13 +40,12 @@ export const InvitationView: React.FC<InvitationViewProps> = ({
   const eventsSectionRef = useRef<HTMLElement | null>(null);
   const [eventsRevealed, setEventsRevealed] = useState(false);
 
-  // Sync curtain dismissal after transition ends
+  // Sync curtain dismissal instantly when curtainOpen becomes true
   useEffect(() => {
-    if (curtainOpen && !curtainDismissed) {
-      const t = window.setTimeout(() => setCurtainDismissed(true), 1250);
-      return () => window.clearTimeout(t);
+    if (curtainOpen) {
+      setCurtainDismissed(true);
     }
-  }, [curtainOpen, curtainDismissed]);
+  }, [curtainOpen]);
 
   // Observer for automatic sequential reveal of events timeline cards when scrolling downwards
   useEffect(() => {
@@ -97,13 +96,7 @@ export const InvitationView: React.FC<InvitationViewProps> = ({
         heroBgRef.current.style.filter = `brightness(${b}) contrast(0.95) saturate(1.05)`;
       }
 
-      // Smoothly fade out "শুভ পরিণয় · অভিজিৎ ও প্রগতি" calligraphy when scrolling toward the upper edge
-      if (heroCalligraphyRef.current) {
-        const fade = Math.max(0, Math.min(1, 1 - scrollY / 240));
-        const yShift = -Math.min(48, scrollY * 0.22);
-        heroCalligraphyRef.current.style.opacity = String(fade.toFixed(3));
-        heroCalligraphyRef.current.style.transform = `translateY(${yShift.toFixed(1)}px)`;
-      }
+
 
       const alponas = document.querySelectorAll<SVGElement>('.scroll-alpona');
       alponas.forEach((svg) => {
