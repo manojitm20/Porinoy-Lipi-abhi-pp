@@ -1498,7 +1498,7 @@ export const InvitationView: React.FC<InvitationViewProps> = ({
 
             <div className="pt-gutter-md border-t border-turmeric-deep/50 w-full">
               <p className="font-title text-title-lg text-gold-lt">
-                <span className="lang-bn">শুভ পরিণয় · </span>Shubho Porinoy · 02.03.2027
+                শুভ পরিণয় - 01.03.2027
               </p>
             </div>
           </div>
