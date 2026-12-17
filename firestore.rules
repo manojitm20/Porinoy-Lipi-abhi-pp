@@ -5,39 +5,110 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        (request.auth.token.email == 'manojitm30@gmail.com' && request.auth.token.email_verified == true) ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidCustomAssetMeta(data, assetKey) {
+      return data.keys().hasAll(['assetKey', 'version', 'animationPreset', 'bgRemoved', 'updatedByUid', 'updatedAt'])
+             && data.keys().hasOnly(['assetKey', 'version', 'animationPreset', 'bgRemoved', 'updatedByUid', 'updatedAt'])
+             && data.assetKey is string
+             && data.assetKey == assetKey
+             && data.assetKey.size() <= 64
+             && data.version is number
+             && data.version >= 1
+             && data.animationPreset in ['none', 'swing', 'bob', 'glide', 'fan', 'flutter', 'toss', 'breeze', 'pulse']
+             && data.bgRemoved is bool
+             && data.updatedByUid is string
+             && data.updatedByUid == request.auth.uid
+             && data.updatedByUid.size() <= 128
+             && data.updatedAt is string
+             && data.updatedAt.size() > 0
+             && data.updatedAt.size() <= 64;
+    }
+
     match /rsvps/{rsvpId} {
-      allow read: if false;
-      allow create: if request.resource.data.name is string
-                    && request.resource.data.name.size() > 0
-                    && request.resource.data.name.size() <= 100
-                    && request.resource.data.contact is string
-                    && request.resource.data.contact.size() <= 100
-                    && request.resource.data.attending in ['yes', 'no'];
+      allow read: if isAdmin();
+      allow create: if isValidId(rsvpId)
+                    && incoming().name is string
+                    && incoming().name.size() > 0
+                    && incoming().name.size() <= 100
+                    && incoming().contact is string
+                    && incoming().contact.size() <= 100
+                    && incoming().attending in ['yes', 'no'];
     }
 
     match /wishes/{wishId} {
       allow read: if true;
-      allow create: if request.resource.data.author is string
-                    && request.resource.data.author.size() > 0
-                    && request.resource.data.author.size() <= 100
-                    && request.resource.data.message is string
-                    && request.resource.data.message.size() > 0
-                    && request.resource.data.message.size() <= 500;
+      allow create: if isValidId(wishId)
+                    && incoming().author is string
+                    && incoming().author.size() > 0
+                    && incoming().author.size() <= 100
+                    && incoming().message is string
+                    && incoming().message.size() > 0
+                    && incoming().message.size() <= 500;
     }
 
     match /weddingInfo/{docId} {
       allow read: if true;
       allow create, update: if docId in ['metadata', 'assetsAndFonts']
-                            && request.resource.data.keys().size() <= 20;
+                            && incoming().keys().size() <= 20;
     }
 
     match /storyItems/{storyId} {
       allow read: if true;
-      allow create, update: if storyId in ['0', '1', '2', '3', '4', '5']
-                            && request.resource.data.image is string
-                            && request.resource.data.image.size() <= 300
-                            && request.resource.data.titleBn is string
-                            && request.resource.data.titleEn is string;
+      allow create, update: if (storyId in ['0', '1', '2', '3', '4', '5'] || isAdmin())
+                            && isValidId(storyId)
+                            && incoming().image is string
+                            && incoming().image.size() <= 300
+                            && incoming().titleBn is string
+                            && incoming().titleBn.size() <= 120
+                            && incoming().titleEn is string
+                            && incoming().titleEn.size() <= 120;
+      allow delete: if isAdmin() && isValidId(storyId);
+    }
+
+    match /customAssets/{assetKey} {
+      allow get: if isValidId(assetKey);
+      allow list: if true;
+      allow create: if isAdmin()
+                    && isValidId(assetKey)
+                    && isValidCustomAssetMeta(incoming(), assetKey);
+      allow update: if isAdmin()
+                    && isValidId(assetKey)
+                    && isValidCustomAssetMeta(incoming(), assetKey)
+                    && incoming().diff(existing()).affectedKeys().hasOnly([
+                      'version',
+                      'animationPreset',
+                      'bgRemoved',
+                      'updatedByUid',
+                      'updatedAt'
+                    ]);
+      allow delete: if isAdmin() && isValidId(assetKey);
+    }
+
+    match /admins/{uid} {
+      allow get: if isSignedIn() && (request.auth.uid == uid || isAdmin());
+      allow list, create, update, delete: if false;
     }
   }
 }

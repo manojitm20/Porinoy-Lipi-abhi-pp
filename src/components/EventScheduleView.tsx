@@ -108,7 +108,7 @@ export const EventScheduleView: React.FC<EventScheduleViewProps> = ({ onNavigate
 
         {/* DETAILED EVENT TIMELINE */}
         <section className="py-section px-page-margin bg-ivory">
-          <div className="max-w-4xl mx-auto">
+          <div className="relative z-10 max-w-4xl mx-auto">
             <div id="scheduleTimeline" className="relative">
               <div
                 className="timeline-rail absolute left-5 md:left-6 top-6 bottom-6 w-0.5 bg-turmeric/40 pointer-events-none"

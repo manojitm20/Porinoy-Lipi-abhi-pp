@@ -95,6 +95,53 @@
         }
       },
       "required": ["id", "chapter", "image", "titleBn", "titleEn"]
+    },
+    "CustomAssetMeta": {
+      "title": "CustomAssetMeta",
+      "description": "Metadata and animation settings for admin-uploaded custom wedding assets",
+      "type": "object",
+      "properties": {
+        "assetKey": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "version": {
+          "type": "number"
+        },
+        "animationPreset": {
+          "type": "string",
+          "enum": ["none", "swing", "bob", "glide", "fan", "flutter", "toss", "breeze", "pulse"]
+        },
+        "bgRemoved": {
+          "type": "boolean"
+        },
+        "updatedByUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "updatedAt": {
+          "type": "string",
+          "maxLength": 64
+        }
+      },
+      "required": ["assetKey", "version", "animationPreset", "bgRemoved", "updatedByUid", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized admin record keyed by Firebase Auth UID",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        }
+      },
+      "required": ["email", "role"]
     }
   },
   "firestore": {
@@ -113,6 +160,14 @@
     "/storyItems/{storyId}": {
       "schema": "$ref:entities/StoryItem",
       "description": "Our Story gallery photo milestones"
+    },
+    "/customAssets/{assetKey}": {
+      "schema": "$ref:entities/CustomAssetMeta",
+      "description": "Synced metadata for admin-uploaded custom animated and static assets"
+    },
+    "/admins/{uid}": {
+      "schema": "$ref:entities/AdminUser",
+      "description": "Authorized administrators for the wedding dashboard"
     }
   }
 }

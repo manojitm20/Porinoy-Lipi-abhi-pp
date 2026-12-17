@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useAssets } from '../context/AssetsContext';
 import {
   IMAGES,
   LangMode,
@@ -25,7 +26,6 @@ import {
   ShankhaSvg,
   ShubhoBibahoSvg,
   SindoorKoutoSvg,
-  SwastikWatermarkSvg,
   TempleBellSvg,
   ToporSvg,
 } from './WeddingMotifs';
@@ -45,6 +45,7 @@ export const InvitationView: React.FC<InvitationViewProps> = ({
   onOpenCurtain,
   onNavigate,
 }) => {
+  const { getAssetUrl, getAnimationClass, getAnimationPreset } = useAssets();
   const [curtainDismissed, setCurtainDismissed] = useState(curtainOpen);
   const [letterOpen, setLetterOpen] = useState(false);
   const [dateRevealed, setDateRevealed] = useState(false);
@@ -62,12 +63,14 @@ export const InvitationView: React.FC<InvitationViewProps> = ({
   const eventsSectionRef = useRef<HTMLElement | null>(null);
   const [eventsRevealed, setEventsRevealed] = useState(false);
 
-  // Sync curtain dismissal instantly when curtainOpen becomes true
+  // Smoothly dismiss cover overlay after exit transition completes when curtainOpen becomes true
   useEffect(() => {
-    if (curtainOpen) {
+    if (!curtainOpen || curtainDismissed) return;
+    const timer = window.setTimeout(() => {
       setCurtainDismissed(true);
-    }
-  }, [curtainOpen]);
+    }, 1150);
+    return () => window.clearTimeout(timer);
+  }, [curtainOpen, curtainDismissed]);
 
   // Observer for automatic sequential reveal of events timeline cards when scrolling downwards
   useEffect(() => {
@@ -235,14 +238,6 @@ export const InvitationView: React.FC<InvitationViewProps> = ({
 
       {/* MAIN PAGE CONTENT */}
       <main className="relative min-h-screen w-full">
-        {/* Faint Background Swastik Watermark */}
-        <div
-          className="fixed inset-0 flex items-center justify-center pointer-events-none select-none z-[1]"
-          aria-hidden="true"
-        >
-          <SwastikWatermarkSvg className="w-[300px] sm:w-[440px] md:w-[540px] h-auto opacity-[0.04]" />
-        </div>
-
         {/* Reusable Traditional Bengali Alpona SVG Symbol */}
         <svg className="hidden" aria-hidden="true">
           <symbol id="alponaMotif" viewBox="0 0 240 240">
@@ -309,7 +304,7 @@ export const InvitationView: React.FC<InvitationViewProps> = ({
           <img
             ref={heroBgRef}
             id="heroBgImg"
-            src={IMAGES.mandapBg}
+            src={getAssetUrl('mandapBg', IMAGES.mandapBg)}
             alt="Traditional Bengali wedding mandap inside an ornate Zamindari thakurdalan courtyard with brass lamps, marigold garlands, and warm ambient lighting"
             className={`absolute inset-0 w-full h-full object-cover object-center opacity-100 transition-transform duration-[1400ms] ease-out ${
               curtainOpen ? 'scale-105' : 'scale-100'
@@ -319,6 +314,77 @@ export const InvitationView: React.FC<InvitationViewProps> = ({
               willChange: 'filter, transform',
             }}
           />
+
+          {/* Animated Swaying Mandap Floral Canopy & Drifting Petals */}
+          <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+            {/* Breeze-swaying masked floral arch & hanging garlands from mandapBg */}
+            <img
+              src={getAssetUrl('mandapBg', IMAGES.mandapBg)}
+              alt=""
+              className={`${getAnimationClass('mandapBg', 'anim-mandap-flowers')} absolute inset-0 w-full h-full object-cover object-center transition-transform duration-[1400ms] ease-out ${
+                curtainOpen ? 'scale-105' : 'scale-100'
+              }`}
+              style={{
+                filter: 'brightness(1.48) contrast(0.98) saturate(1.12)',
+                WebkitMaskImage:
+                  'radial-gradient(ellipse 74% 38% at 50% 22%, rgba(0,0,0,0.95) 38%, rgba(0,0,0,0) 76%)',
+                maskImage:
+                  'radial-gradient(ellipse 74% 38% at 50% 22%, rgba(0,0,0,0.95) 38%, rgba(0,0,0,0) 76%)',
+              }}
+            />
+
+            {/* Gentle Twinkling Lights Among the Mandap Flowers */}
+            {[
+              { left: '24%', top: '14%', delay: '0s', dur: '2.8s' },
+              { left: '36%', top: '10%', delay: '0.7s', dur: '3.4s' },
+              { left: '50%', top: '9%', delay: '1.2s', dur: '2.6s' },
+              { left: '64%', top: '11%', delay: '0.4s', dur: '3.1s' },
+              { left: '76%', top: '15%', delay: '1.6s', dur: '3.5s' },
+              { left: '20%', top: '42%', delay: '0.9s', dur: '3.0s' },
+              { left: '80%', top: '42%', delay: '1.9s', dur: '2.9s' },
+            ].map((sp, idx) => (
+              <span
+                key={`sparkle-${idx}`}
+                className="anim-flower-sparkle absolute w-2 h-2 rounded-full bg-gold-lt shadow-[0_0_10px_rgba(242,210,122,0.95)]"
+                style={
+                  {
+                    left: sp.left,
+                    top: sp.top,
+                    '--sparkle-delay': sp.delay,
+                    '--sparkle-dur': sp.dur,
+                  } as React.CSSProperties
+                }
+              />
+            ))}
+
+            {/* Drifting Rose, Marigold & Jasmine Petals from Mandap Canopy */}
+            {[
+              { left: '18%', top: '12%', color: 'bg-sindoor/85', size: 'w-2.5 h-3.5', delay: '0s', dur: '9.5s' },
+              { left: '28%', top: '10%', color: 'bg-paper/90', size: 'w-2 h-3', delay: '1.8s', dur: '10.5s' },
+              { left: '38%', top: '14%', color: 'bg-turmeric/90', size: 'w-2.5 h-3', delay: '3.2s', dur: '8.8s' },
+              { left: '47%', top: '8%', color: 'bg-sindoor/80', size: 'w-3 h-3.5', delay: '0.9s', dur: '11s' },
+              { left: '56%', top: '11%', color: 'bg-gold-lt/90', size: 'w-2 h-3', delay: '4.1s', dur: '9.2s' },
+              { left: '66%', top: '13%', color: 'bg-paper/90', size: 'w-2.5 h-3', delay: '2.4s', dur: '10s' },
+              { left: '75%', top: '10%', color: 'bg-sindoor/85', size: 'w-2.5 h-3.5', delay: '5.3s', dur: '9.6s' },
+              { left: '83%', top: '15%', color: 'bg-turmeric/85', size: 'w-2 h-2.5', delay: '1.4s', dur: '10.8s' },
+              { left: '33%', top: '18%', color: 'bg-sindoor/75', size: 'w-2 h-2.5', delay: '6.0s', dur: '9.8s' },
+              { left: '62%', top: '17%', color: 'bg-paper/85', size: 'w-2.5 h-3', delay: '4.8s', dur: '10.2s' },
+            ].map((p, idx) => (
+              <span
+                key={`petal-${idx}`}
+                className={`anim-petal absolute rounded-tl-full rounded-br-full shadow-sm ${p.color} ${p.size}`}
+                style={
+                  {
+                    left: p.left,
+                    top: p.top,
+                    '--petal-delay': p.delay,
+                    '--petal-dur': p.dur,
+                  } as React.CSSProperties
+                }
+              />
+            ))}
+          </div>
+
           <div
             ref={heroFrostRef}
             id="heroFrostOverlay"
@@ -355,20 +421,20 @@ export const InvitationView: React.FC<InvitationViewProps> = ({
           {/* Swinging Chandelier */}
           <div className="relative z-10 flex flex-col items-center">
             <SafeImage
-              src={IMAGES.chandelier}
+              src={getAssetUrl('chandelier', IMAGES.chandelier)}
               alt=""
-              className="w-32 sm:w-44 h-auto anim-swing drop-shadow-[0_12px_22px_rgba(39,8,52,0.45)] pointer-events-none select-none"
+              className={`w-32 sm:w-44 h-auto ${getAnimationClass('chandelier', 'anim-swing')} drop-shadow-[0_12px_22px_rgba(39,8,52,0.45)] pointer-events-none select-none`}
             />
           </div>
 
           {/* Butterflies */}
           <ButterflySvg
             variant={1}
-            className="w-11 sm:w-14 h-auto absolute top-32 left-10 sm:left-32 z-10 anim-butterfly opacity-90 drop-shadow-md pointer-events-none select-none"
+            className={`w-11 sm:w-14 h-auto absolute top-32 left-10 sm:left-32 z-10 ${getAnimationClass('butterfly1', 'anim-butterfly')} opacity-90 drop-shadow-md pointer-events-none select-none`}
           />
           <ButterflySvg
             variant={2}
-            className="w-10 sm:w-12 h-auto absolute bottom-36 right-10 sm:right-36 z-10 anim-butterfly opacity-90 drop-shadow-md pointer-events-none select-none"
+            className={`w-10 sm:w-12 h-auto absolute bottom-36 right-10 sm:right-36 z-10 ${getAnimationClass('butterfly2', 'anim-butterfly')} opacity-90 drop-shadow-md pointer-events-none select-none`}
             style={{ animationDelay: '2s' }}
           />
 
@@ -478,7 +544,7 @@ export const InvitationView: React.FC<InvitationViewProps> = ({
             <div className="grid grid-cols-1 md:grid-cols-11 gap-gutter-xl items-center">
               {/* Groom Column */}
               <div className="md:col-span-5 flex flex-col items-center text-center">
-                <ToporSvg className="w-16 sm:w-20 h-auto -mb-3 z-10 anim-bob drop-shadow-md pointer-events-none select-none" />
+                <ToporSvg className={`w-16 sm:w-20 h-auto -mb-3 z-10 ${getAnimationClass('topor', 'anim-bob')} drop-shadow-md pointer-events-none select-none`} />
                 <div className="w-52 h-64 rounded-full p-gutter-xs bg-gradient-to-b from-gold-lt via-turmeric to-turmeric-deep shadow-xl">
                   <div className="w-full h-full rounded-full overflow-hidden border-2 border-paper bg-paper">
                     <GroomPortraitArt className="w-full h-full object-cover object-top" />
@@ -512,7 +578,7 @@ export const InvitationView: React.FC<InvitationViewProps> = ({
 
               {/* Center Divider: Mangal Kalash + Pulsing Badge */}
               <div className="md:col-span-1 flex flex-col items-center justify-center gap-gutter-md py-gutter-md">
-                <MangalKalashSvg className="w-14 sm:w-16 h-auto anim-bob drop-shadow-md pointer-events-none select-none" />
+                <MangalKalashSvg className={`w-14 sm:w-16 h-auto ${getAnimationClass('mangalKalash', 'anim-bob')} drop-shadow-md pointer-events-none select-none`} />
                 <div className="w-14 h-14 rounded-full bg-maroon text-gold-lt border-2 border-turmeric shadow-lg flex items-center justify-center anim-pulse-badge">
                   <span className="lang-bn font-headline text-headline-md font-bold">ও</span>
                   <span className="lang-en font-title italic text-title-lg font-bold">&amp;</span>
@@ -522,13 +588,13 @@ export const InvitationView: React.FC<InvitationViewProps> = ({
               {/* Bride Column */}
               <div className="md:col-span-5 flex flex-col items-center text-center">
                 <SindoorKoutoSvg
-                  className="w-10 sm:w-12 h-auto -mb-3 z-10 anim-bob drop-shadow-md pointer-events-none select-none"
+                  className={`w-10 sm:w-12 h-auto -mb-3 z-10 ${getAnimationClass('sindoorKouto', 'anim-bob')} drop-shadow-md pointer-events-none select-none`}
                   style={{ animationDelay: '0.7s' }}
                 />
                 <div className="w-52 h-64 rounded-full p-gutter-xs bg-gradient-to-b from-gold-lt via-turmeric to-turmeric-deep shadow-xl">
                   <div className="w-full h-full rounded-full overflow-hidden border-2 border-paper bg-paper">
                     <SafeImage
-                      src={IMAGES.bride}
+                      src={getAssetUrl('bride', IMAGES.bride)}
                       alt="পাত্রী প্রগতি পাল — Bride Pragati Pal"
                       className="w-full h-full object-cover object-top"
                     />
@@ -547,13 +613,13 @@ export const InvitationView: React.FC<InvitationViewProps> = ({
                       <p className="lang-bn">পিতা - প্রভাত পাল</p>
                       <p className="lang-bn">মাতা - গৌরী পাল</p>
                       <p className="lang-bn pt-gutter-xs text-gold-lt">
-                        নিবাস - বাথুয়াড়ী (Bathuari), পূর্ব মেদিনীপুর, ৭২১৪২৯
+                        নিবাস - বাথুয়াড়ী (Bathuari), পূর্ব মেদিনীপুর, ৭২১৪২২
                       </p>
                       <p className="lang-en font-title text-body-lg text-paper pt-gutter-xs">
                         Daughter of Prabhat Pal &amp; Gouri Pal
                       </p>
                       <p className="lang-en font-label text-label-sm text-gold-lt">
-                        Bathuari, Purba Medinipur, 721429
+                        Bathuari, Purba Medinipur, 721422
                       </p>
                     </div>
                   </div>
@@ -564,8 +630,8 @@ export const InvitationView: React.FC<InvitationViewProps> = ({
             {/* Animated Palanquin (Palki) */}
             <div className="mt-gutter-xl pt-gutter-lg w-screen relative left-1/2 -translate-x-1/2 overflow-hidden">
               <div className="w-full overflow-hidden -mb-1">
-                <div className="anim-palki inline-block">
-                  <PalkiSvg className="w-36 sm:w-44 md:w-48 h-auto anim-palki-step drop-shadow-md pointer-events-none select-none" />
+                <div className={`${getAnimationPreset('palki') === 'none' ? '' : 'anim-palki'} inline-block`}>
+                  <PalkiSvg className={`w-36 sm:w-44 md:w-48 h-auto ${getAnimationClass('palki', 'anim-palki-step')} drop-shadow-md pointer-events-none select-none`} />
                 </div>
               </div>
               <div className="w-full border-b-2 border-dashed border-turmeric-deep" />
@@ -599,7 +665,7 @@ export const InvitationView: React.FC<InvitationViewProps> = ({
           >
             <use href="#alponaMotif" />
           </svg>
-          <PankhaSvg className="hidden sm:block w-24 md:w-28 h-auto absolute right-6 md:right-14 top-16 opacity-90 anim-fan drop-shadow-md pointer-events-none select-none" />
+          <PankhaSvg className={`hidden sm:block w-24 md:w-28 h-auto absolute right-6 md:right-14 top-16 opacity-90 ${getAnimationClass('pankha', 'anim-fan')} drop-shadow-md pointer-events-none select-none`} />
 
           <div className="relative z-10 max-w-3xl mx-auto">
             <header className="text-center mb-gutter-xl">
@@ -829,7 +895,7 @@ export const InvitationView: React.FC<InvitationViewProps> = ({
 
           <div className="relative z-10 max-w-4xl mx-auto">
             <div className="flex items-center justify-between max-w-xl mx-auto mb-gutter-xl">
-              <TempleBellSvg className="w-10 sm:w-12 h-auto anim-swing drop-shadow-md pointer-events-none select-none" />
+              <TempleBellSvg className={`w-10 sm:w-12 h-auto ${getAnimationClass('templeBell', 'anim-swing')} drop-shadow-md pointer-events-none select-none`} />
               <header className="text-center">
                 <p className="mb-gutter-xs">
                   <span className="lang-bn font-headline text-headline-md text-light-primary">
@@ -847,13 +913,13 @@ export const InvitationView: React.FC<InvitationViewProps> = ({
                 </h2>
               </header>
               <TempleBellSvg
-                className="w-10 sm:w-12 h-auto anim-swing drop-shadow-md pointer-events-none select-none"
+                className={`w-10 sm:w-12 h-auto ${getAnimationClass('templeBell', 'anim-swing')} drop-shadow-md pointer-events-none select-none`}
                 style={{ animationDelay: '1s' }}
               />
             </div>
 
             <div className="flex items-center justify-center gap-gutter-md md:gap-gutter-xl mb-gutter-xl">
-              <DiyaSvg className="hidden sm:block w-16 md:w-20 h-auto anim-bob drop-shadow-md pointer-events-none select-none" />
+              <DiyaSvg className={`hidden sm:block w-16 md:w-20 h-auto ${getAnimationClass('diya', 'anim-bob')} drop-shadow-md pointer-events-none select-none`} />
               <div
                 id="dateSlider"
                 className={`date-slider-3d relative w-full max-w-md h-48 select-none ${
@@ -898,7 +964,7 @@ export const InvitationView: React.FC<InvitationViewProps> = ({
                 </button>
               </div>
               <div
-                className="hidden sm:block anim-bob pointer-events-none select-none"
+                className={`hidden sm:block ${getAnimationClass('diya', 'anim-bob')} pointer-events-none select-none`}
                 style={{ animationDelay: '0.6s' }}
                 aria-hidden="true"
               >
@@ -959,13 +1025,13 @@ export const InvitationView: React.FC<InvitationViewProps> = ({
             </div>
 
             <div className="mt-gutter-xl flex items-center justify-center gap-gutter-xl">
-              <ShankhaSvg className="w-16 sm:w-20 h-auto anim-bob drop-shadow-md pointer-events-none select-none" />
+              <ShankhaSvg className={`w-16 sm:w-20 h-auto ${getAnimationClass('shankha', 'anim-bob')} drop-shadow-md pointer-events-none select-none`} />
               <MangalKalashSvg
-                className="w-16 sm:w-20 h-auto anim-bob drop-shadow-md pointer-events-none select-none"
+                className={`w-16 sm:w-20 h-auto ${getAnimationClass('mangalKalash', 'anim-bob')} drop-shadow-md pointer-events-none select-none`}
                 style={{ animationDelay: '0.7s' }}
               />
               <SehnaiSvg
-                className="w-20 sm:w-24 h-auto anim-bob drop-shadow-md pointer-events-none select-none"
+                className={`w-20 sm:w-24 h-auto ${getAnimationClass('sehnai', 'anim-bob')} drop-shadow-md pointer-events-none select-none`}
                 style={{ animationDelay: '1.4s' }}
               />
             </div>
@@ -1170,10 +1236,10 @@ export const InvitationView: React.FC<InvitationViewProps> = ({
                 </span>
               </h3>
               <p className="lang-bn font-body text-body-lg text-light-on-surface mb-gutter-xs">
-                বাথুয়াড়ী, (বাথুয়াড়ী স্কুলের সামনে) পূর্ব মেদিনীপুর, ৭২১৪২৯
+                বাথুয়াড়ী, (বাথুয়াড়ী স্কুলের সামনে) পূর্ব মেদিনীপুর, ৭২১৪২২
               </p>
               <p className="lang-en font-title text-body-lg text-light-on-surface-variant mb-gutter-lg">
-                Bathuari (Opposite Bathuari School), Purba Medinipur, 721429
+                Bathuari (Opposite Bathuari School), Purba Medinipur, 721422
               </p>
 
               <a
@@ -1203,8 +1269,8 @@ export const InvitationView: React.FC<InvitationViewProps> = ({
 
             <div className="mt-gutter-xl w-screen relative left-1/2 -translate-x-1/2 overflow-hidden">
               <div className="w-full overflow-hidden -mb-1">
-                <div className="anim-palki inline-block">
-                  <PalkiSvg className="w-36 sm:w-44 md:w-48 h-auto anim-palki-step drop-shadow-md pointer-events-none select-none" />
+                <div className={`${getAnimationPreset('palki') === 'none' ? '' : 'anim-palki'} inline-block`}>
+                  <PalkiSvg className={`w-36 sm:w-44 md:w-48 h-auto ${getAnimationClass('palki', 'anim-palki-step')} drop-shadow-md pointer-events-none select-none`} />
                 </div>
               </div>
               <div className="w-full border-b-2 border-dashed border-turmeric-deep" />
@@ -1347,7 +1413,7 @@ export const InvitationView: React.FC<InvitationViewProps> = ({
               <WeddingMedallion size="footer" />
             </div>
 
-            <KuloSvg className="w-24 sm:w-28 h-auto anim-kulo drop-shadow-lg pointer-events-none select-none" />
+            <KuloSvg className={`w-24 sm:w-28 h-auto ${getAnimationClass('kulo', 'anim-kulo')} drop-shadow-lg pointer-events-none select-none`} />
 
             <blockquote className="font-body text-body-lg sm:text-headline-md text-paper text-balance leading-relaxed">
               <span className="lang-bn block">

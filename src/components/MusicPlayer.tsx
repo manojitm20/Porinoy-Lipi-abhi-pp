@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useAssets } from '../context/AssetsContext';
 import { WEDDING_SONG_URL } from '../data/weddingData';
 import { GramophoneSvg } from './WeddingMotifs';
 
@@ -7,6 +8,7 @@ interface MusicPlayerProps {
 }
 
 export const MusicPlayer: React.FC<MusicPlayerProps> = ({ autoPlayTrigger }) => {
+  const { getAnimationClass } = useAssets();
   const [playing, setPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
@@ -40,6 +42,8 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({ autoPlayTrigger }) => 
       }
     }
   };
+
+  const gramophoneAnim = playing ? getAnimationClass('gramophone', 'anim-bob') : 'opacity-85';
 
   return (
     <div
@@ -94,11 +98,7 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({ autoPlayTrigger }) => 
           aria-pressed={playing}
           className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-emerald-deep text-gold-lt border-2 border-turmeric shadow-xl hover:bg-light-primary transition-all duration-200 cursor-pointer active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-turmeric"
         >
-          <GramophoneSvg
-            className={`w-9 h-9 drop-shadow-sm ${
-              playing ? 'anim-bob' : 'opacity-85'
-            }`}
-          />
+          <GramophoneSvg className={`w-9 h-9 drop-shadow-sm ${gramophoneAnim}`} />
         </button>
       </div>
     </div>

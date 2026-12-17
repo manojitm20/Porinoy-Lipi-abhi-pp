@@ -17,16 +17,8 @@
 }
 
 @font-face {
-  font-family: "Oregano";
-  src: url("/fonts/Oregano.ttf") format("truetype");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
   font-family: "Nature Beauty";
-  src: url("/fonts/Oregano.ttf") format("truetype");
+  src: url("/fonts/NatureBeauty.ttf") format("truetype");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -34,7 +26,7 @@
 
 @font-face {
   font-family: "NatureBeauty";
-  src: url("/fonts/Oregano.ttf") format("truetype");
+  src: url("/fonts/NatureBeauty.ttf") format("truetype");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -42,7 +34,7 @@
 
 @font-face {
   font-family: "HughIsLife";
-  src: url("/fonts/Oregano.ttf") format("truetype");
+  src: url("/fonts/NatureBeauty.ttf") format("truetype");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -211,6 +203,9 @@
 }
 .curtains-open .curtain-right {
   transform: translateX(102%);
+}
+.curtain-center-ui {
+  transition: opacity 0.7s ease, transform 0.7s ease;
 }
 .curtains-open .curtain-center-ui {
   opacity: 0;
@@ -494,6 +489,61 @@
 .anim-pulse-badge {
   animation: pulseBadge 2.8s ease-in-out infinite;
 }
+
+/* Mandap Flowers Breeze & Falling Petals */
+@keyframes mandapFlowerBreeze {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-0.45deg) scale(1);
+  }
+  50% {
+    transform: translateY(2px) rotate(0.45deg) scale(1.012);
+  }
+}
+@keyframes mandapPetalFall {
+  0% {
+    transform: translate3d(0, -10%, 0) rotate(0deg) scale(0.85);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate3d(18px, 38vh, 0) rotate(140deg) scale(1);
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(-14px, 78vh, 0) rotate(290deg) scale(0.8);
+    opacity: 0;
+  }
+}
+@keyframes flowerGlowPulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.25);
+  }
+}
+.anim-mandap-flowers {
+  transform-origin: top center;
+  animation: mandapFlowerBreeze 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+.anim-petal {
+  animation: mandapPetalFall var(--petal-dur, 9s) ease-in-out var(--petal-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+.anim-flower-sparkle {
+  animation: flowerGlowPulse var(--sparkle-dur, 3.2s) ease-in-out var(--sparkle-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
 .note-1 {
   animation: floatNote 2.4s ease-out infinite;
 }
@@ -685,6 +735,9 @@
   .anim-butterfly,
   .anim-kulo,
   .anim-pulse-badge,
+  .anim-mandap-flowers,
+  .anim-petal,
+  .anim-flower-sparkle,
   .note-1,
   .note-2,
   .note-3,
@@ -696,6 +749,8 @@
     transform: none !important;
   }
   .curtain-panel,
+  .cover-veil,
+  .curtain-center-ui,
   .envelope-shell,
   .envelope-flap,
   .letter-lock-clasp,

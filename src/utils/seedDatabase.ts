@@ -2,7 +2,7 @@ import { collection, doc, getDoc, setDoc, getDocs } from 'firebase/firestore';
 import { db } from '../firebase';
 import { IMAGES, STORY_ITEMS, INITIAL_WISHES, WEDDING_SONG_URL } from '../data/weddingData';
 
-const CURRENT_ASSET_VERSION = 2;
+const CURRENT_ASSET_VERSION = 3;
 
 export async function seedWeddingDataToFirestore() {
   try {
@@ -17,7 +17,7 @@ export async function seedWeddingDataToFirestore() {
         groom: 'Abhijit Maity',
         bride: 'Pragati Pal',
         weddingDate: '2027-03-01T19:00:00+05:30',
-        venueWedding: 'Pal Bhavan, Bathuari, Purba Medinipur, 721429',
+        venueWedding: 'Pal Bhavan, Bathuari, Purba Medinipur, 721422',
         venueReception: 'Maity Bhavan, Mohammadpur, Bhagwanpur, Purba Medinipur, 721601',
         images: IMAGES,
         audioUrl: WEDDING_SONG_URL,

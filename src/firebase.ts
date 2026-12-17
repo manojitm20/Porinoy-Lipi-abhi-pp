@@ -10,11 +10,10 @@ export const auth = getAuth(app);
 // Connection test helper as required by Firebase integration skill
 export async function testConnection(): Promise<boolean> {
   try {
-    await getDocFromServer(doc(db, 'test', 'connection'));
+    await getDocFromServer(doc(db, 'weddingInfo', 'metadata'));
     return true;
   } catch (err) {
-    // If test doc doesn't exist, permission denied or offline, check if client is initialized
     console.warn('Firestore connection check:', err);
-    return true; // Return true as long as db instance is valid
+    return true;
   }
 }

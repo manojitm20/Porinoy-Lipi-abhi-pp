@@ -23,7 +23,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     { view: 'rsvp', labelBn: 'উপস্থিতি ও শুভেচ্ছা', labelEn: 'RSVP & Wishes' },
   ];
 
-  // On the main Invitation view, keep the exact Stitch floating language bar + subtle quick-nav pill bar once curtain opens
+  // On the main Invitation view, keep the floating language bar + subtle quick-nav pill bar once curtain opens
   if (activeView === 'invitation') {
     return (
       <>
@@ -75,7 +75,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     );
   }
 
-  // On Schedule, Our Story, and RSVP & Wishes views, use the exact Stitch sticky emerald-ink header
+  // On Schedule, Our Story, and RSVP & Wishes views, use the sticky emerald-ink header
   return (
     <header className="sticky top-0 z-40 bg-emerald-ink text-paper border-b-2 border-turmeric shadow-lg">
       <div className="max-w-5xl mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
@@ -94,50 +94,24 @@ export const Navbar: React.FC<NavbarProps> = ({
         </button>
 
         <nav aria-label="Wedding Sections" className="flex flex-wrap items-center gap-gutter-sm sm:gap-gutter-md">
-          <button
-            type="button"
-            onClick={() => onNavigate('invitation')}
-            className="font-label text-label-sm text-paper/85 hover:text-gold-lt transition-colors cursor-pointer"
-          >
-            <span className="lang-bn">আমন্ত্রণ</span>
-            <span className="lang-en">Invitation</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('schedule')}
-            className={`font-label text-label-sm transition-colors cursor-pointer ${
-              activeView === 'schedule'
-                ? 'text-gold-lt font-bold underline underline-offset-4'
-                : 'text-paper/85 hover:text-gold-lt'
-            }`}
-          >
-            <span className="lang-bn">সময়সূচি</span>
-            <span className="lang-en">Schedule</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('story')}
-            className={`font-label text-label-sm transition-colors cursor-pointer ${
-              activeView === 'story'
-                ? 'text-gold-lt font-bold underline underline-offset-4'
-                : 'text-paper/85 hover:text-gold-lt'
-            }`}
-          >
-            <span className="lang-bn">আমাদের গল্প</span>
-            <span className="lang-en">Our Story</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('rsvp')}
-            className={`font-label text-label-sm transition-colors cursor-pointer ${
-              activeView === 'rsvp'
-                ? 'text-gold-lt font-bold underline underline-offset-4'
-                : 'text-paper/85 hover:text-gold-lt'
-            }`}
-          >
-            <span className="lang-bn">উপস্থিতি ও শুভেচ্ছা</span>
-            <span className="lang-en">RSVP &amp; Wishes</span>
-          </button>
+          {navItems.map((item) => {
+            const isActive = activeView === item.view;
+            return (
+              <button
+                key={item.view}
+                type="button"
+                onClick={() => onNavigate(item.view)}
+                className={`font-label text-label-sm transition-colors cursor-pointer ${
+                  isActive
+                    ? 'text-gold-lt font-bold underline underline-offset-4'
+                    : 'text-paper/85 hover:text-gold-lt'
+                }`}
+              >
+                <span className="lang-bn">{item.labelBn}</span>
+                <span className="lang-en">{item.labelEn}</span>
+              </button>
+            );
+          })}
 
           <button
             type="button"

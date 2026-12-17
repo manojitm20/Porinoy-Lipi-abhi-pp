@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { collection, addDoc, onSnapshot, query, orderBy, Timestamp } from 'firebase/firestore';
+import { collection, addDoc, onSnapshot, query, Timestamp } from 'firebase/firestore';
 import { db } from '../firebase';
 import {
   GuestWish,
@@ -103,13 +103,13 @@ export const RsvpWishesView: React.FC<RsvpWishesViewProps> = ({ lang }) => {
 
   const handleRsvpSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const trimmedName = guestName.trim();
+    const trimmedName = guestName.trim().slice(0, 100);
     if (!trimmedName) return;
 
     setIsSubmittingRsvp(true);
     const submission: RsvpSubmission = {
       name: trimmedName,
-      contact: guestContact.trim(),
+      contact: guestContact.trim().slice(0, 100),
       attending,
       events: attending === 'yes' ? selectedEvents : [],
       guests: attending === 'yes' ? guestCount : 1,
@@ -117,12 +117,19 @@ export const RsvpWishesView: React.FC<RsvpWishesViewProps> = ({ lang }) => {
     };
 
     try {
-      await addDoc(collection(db, 'rsvps'), {
-        ...submission,
-        createdAt: Timestamp.now(),
-      });
+      await Promise.allSettled([
+        addDoc(collection(db, 'rsvps'), {
+          ...submission,
+          createdAt: Timestamp.now(),
+        }),
+        fetch('/api/rsvps', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(submission),
+        }),
+      ]);
     } catch (err) {
-      console.warn('Failed to save RSVP to Firestore, saved locally:', err);
+      console.warn('Failed to save RSVP remotely:', err);
     }
 
     setRsvpConfirmation(submission);
@@ -136,12 +143,12 @@ export const RsvpWishesView: React.FC<RsvpWishesViewProps> = ({ lang }) => {
 
   const handleWishSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const author = wishAuthor.trim();
-    const message = wishMessage.trim();
-    if (!author || !message) return;
+    const author = wishAuthor.trim().slice(0, 100);
+    const rawMsg = wishMessage.trim().slice(0, 496);
+    if (!author || !rawMsg) return;
 
     setIsSubmittingWish(true);
-    const formattedMessage = `“${message}”`;
+    const formattedMessage = `“${rawMsg}”`.slice(0, 500);
     const accentVal: 'primary' | 'secondary' = wishes.length % 2 === 0 ? 'primary' : 'secondary';
 
     const newWishDoc = {
@@ -151,10 +158,22 @@ export const RsvpWishesView: React.FC<RsvpWishesViewProps> = ({ lang }) => {
       createdAt: new Date().toISOString(),
     };
 
+    let savedRemotely = false;
     try {
-      await addDoc(collection(db, 'wishes'), newWishDoc);
+      const results = await Promise.allSettled([
+        addDoc(collection(db, 'wishes'), newWishDoc),
+        fetch('/api/wishes', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(newWishDoc),
+        }),
+      ]);
+      savedRemotely = results.some((r) => r.status === 'fulfilled');
     } catch (err) {
-      console.warn('Failed to save wish to Firestore, adding locally:', err);
+      console.warn('Failed to save wish remotely:', err);
+    }
+
+    if (!savedRemotely) {
       const localWish: GuestWish = {
         id: `w_${Date.now()}`,
         author,
@@ -207,7 +226,7 @@ export const RsvpWishesView: React.FC<RsvpWishesViewProps> = ({ lang }) => {
 
         {/* MAIN TWO-COLUMN LAYOUT */}
         <section className="py-section px-page-margin bg-ivory">
-          <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+          <div className="relative z-10 max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
             {/* LEFT: RSVP FORM CARD (7 cols) */}
             <div className="lg:col-span-7 bg-paper border-2 border-turmeric rounded-xl p-gutter-lg sm:p-gutter-xl shadow-xl">
               <header className="mb-gutter-lg border-b border-turmeric/30 pb-gutter-md">
